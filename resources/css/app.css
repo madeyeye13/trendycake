@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@import './satoshi.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Tailwind v4 dark mode via class strategy (needed for custom admin toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    /* ---------- Fonts ---------- */
+    --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* ---------- Brand Palette (from logo + palette image) ---------- */
+    --color-brand-rose-white: #FFF5FA;
+    --color-brand-candy-pink: #FFBEE6;
+    --color-brand-magenta: #FF64BE;
+    --color-brand-emerald: #00555F;
+
+    /* ---------- Derived tints/shades (generated for hover/active/disabled states) ---------- */
+    --color-brand-magenta-light: #FF8ACF;
+    --color-brand-magenta-dark: #E0459E;
+    --color-brand-emerald-light: #0D7580;
+    --color-brand-emerald-dark: #00363D;
+
+    /* ---------- Mint accent (from the logo cake outline, complements emerald) ---------- */
+    --color-brand-mint: #7EDBC4;
+    --color-brand-mint-dark: #4FC2A6;
+
+    /* ---------- Semantic tokens (what components actually reference) ---------- */
+    --color-primary: var(--color-brand-magenta);
+    --color-primary-hover: var(--color-brand-magenta-dark);
+    --color-secondary: var(--color-brand-emerald);
+    --color-secondary-hover: var(--color-brand-emerald-dark);
+    --color-surface: var(--color-brand-rose-white);
+    --color-surface-alt: var(--color-brand-candy-pink);
+    --color-accent: var(--color-brand-mint);
+
+    /* ---------- Neutral scale (for text, borders, backgrounds — not from palette, standard grays) ---------- */
+    --color-ink: #1A1A1A;
+    --color-ink-muted: #5C5C5C;
+    --color-border: #E5E5E5;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Custom scrollbar — replaces browser default everywhere */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-candy-pink) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--color-brand-candy-pink);
+    border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary);
+}
+
+.dark *::-webkit-scrollbar-thumb {
+    background-color: var(--color-brand-emerald-light);
+}
+
+.dark {
+    scrollbar-color: var(--color-brand-emerald-light) transparent;
+}
+
+
+/* ---------- Dark mode overrides (admin panel) ---------- */
+.dark {
+    --color-surface: #0E1A1C;
+    --color-surface-alt: #14262A;
+    --color-ink: #F5F5F5;
+    --color-ink-muted: #A3A3A3;
+    --color-border: #23383C;
+}
+
+@keyframes cart-bump {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.25); }
+    60% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.cart-bump {
+    animation: cart-bump 300ms ease-in-out;
+}
+
