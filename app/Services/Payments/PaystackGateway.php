@@ -62,4 +62,21 @@ class PaystackGateway implements PaymentGatewayInterface
             'raw' => $data,
         ];
     }
+
+    public function refund(string $reference, float $amount): array
+{
+    $response = Http::withToken($this->secretKey)
+        ->post("{$this->baseUrl}/refund", [
+            'transaction' => $reference,
+            'amount' => (int) round($amount * 100),
+        ]);
+
+    if (! $response->successful()) {
+        Log::error('Paystack refund failed', ['reference' => $reference, 'response' => $response->body()]);
+        return ['successful' => false, 'raw' => $response->json() ?? []];
+    }
+
+    return ['successful' => true, 'raw' => $response->json()];
+}
+    
 }

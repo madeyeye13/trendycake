@@ -77,4 +77,28 @@ class FlutterwaveGateway implements PaymentGatewayInterface
             'raw' => $data,
         ];
     }
+
+    public function refund(string $reference, float $amount): array
+{
+    $searchResponse = Http::withToken($this->secretKey)
+        ->get("{$this->baseUrl}/transactions", ['tx_ref' => $reference]);
+
+    $transactionId = $searchResponse->json('data.0.id');
+
+    if (! $transactionId) {
+        return ['successful' => false, 'raw' => []];
+    }
+
+    $response = Http::withToken($this->secretKey)
+        ->post("{$this->baseUrl}/transactions/{$transactionId}/refund", [
+            'amount' => $amount,
+        ]);
+
+    if (! $response->successful()) {
+        Log::error('Flutterwave refund failed', ['reference' => $reference, 'response' => $response->body()]);
+        return ['successful' => false, 'raw' => $response->json() ?? []];
+    }
+
+    return ['successful' => true, 'raw' => $response->json()];
+}
 }

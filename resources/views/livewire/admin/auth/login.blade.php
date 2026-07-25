@@ -45,6 +45,9 @@
             @enderror
         </div>
 
+
+        <a href="{{ route('admin.password.request') }}" class="text-sm text-[var(--color-primary)] hover:underline">Forgot password?</a>
+
         <label class="flex items-center gap-2.5 text-sm text-[var(--color-ink-muted)] cursor-pointer select-none" x-data="{ checked: @entangle('remember') }">
             <button
                 type="button"
